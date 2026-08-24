@@ -1,8 +1,8 @@
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Request, HTTPException
 from fastapi.responses import RedirectResponse
 from app.services.routing_service import offer_destination_url
 from app.services.request_service import client_info
-from app.database.click_repository import save_click
+from app.database.click_repository import save_click, get_clicks_limit, get_by_click_id
 
 router = APIRouter()
 
@@ -19,3 +19,15 @@ async def click(request: Request, offer: int):
 @router.get("/landing")
 async def landing(click_id: str, offer: int):
     return {"message": "Landing page", "click_id": click_id, "offer": offer}
+
+@router.get("/clicks")
+async def list_clicks(limit: int = 10):
+    clicks = get_clicks_limit(limit)
+    return {"clicks": clicks}
+
+@router.get("/clicks/{click_id}")
+async def get_click(click_id: str):
+    click = get_by_click_id(click_id)
+    if click is None:
+        raise HTTPException(status_code=404, detail="Click not found")
+    return {"click": click}
