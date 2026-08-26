@@ -1,2 +1,0 @@
-class DuplicateConversionError(Exception):
-    pass
