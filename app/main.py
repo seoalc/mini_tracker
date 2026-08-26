@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+
 from app.routers import home_router, click_router, postback_router, stats_router
 from app.database.connection import init_db
 
