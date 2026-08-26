@@ -1,0 +1,2 @@
+class DuplicateConversionError(Exception):
+    pass
